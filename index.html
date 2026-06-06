@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gestão de Clientes & Leads</title>
+<title>Mentoria Garras</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -12,7 +12,7 @@
     --bg2: #1a1d27;
     --bg3: #22263a;
     --border: #2e3350;
-    --accent: #6c63ff;
+    --accent: #4B6BDE;
     --accent2: #00d4aa;
     --accent3: #ff6b6b;
     --accent4: #ffd93d;
@@ -63,7 +63,7 @@
     transition: all .18s;
   }
   .nav-item:hover, .nav-item.active {
-    background: rgba(108,99,255,.15);
+    background: rgba(75,107,222,.15);
     color: var(--accent);
   }
   .nav-item .icon { font-size: 16px; width: 20px; text-align: center; }
@@ -423,7 +423,7 @@
     cursor: pointer; border: 2px solid var(--border); background: var(--bg3);
     color: var(--text2); transition: all .18s;
   }
-  .semanas-btn.active { border-color: var(--accent); background: rgba(108,99,255,.15); color: var(--accent); }
+  .semanas-btn.active { border-color: var(--accent); background: rgba(75,107,222,.15); color: var(--accent); }
   .semanas-btn:hover:not(.active) { border-color: var(--text2); color: var(--text); }
   .config-info { font-size: 12px; color: var(--text2); padding: 10px 14px;
     background: var(--bg3); border-radius: 8px; }
@@ -444,7 +444,7 @@
 
   /* ── KPI CLICÁVEL ── */
   .kpi-card.clickable { cursor: pointer; }
-  .kpi-card.clickable:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(108,99,255,.2); }
+  .kpi-card.clickable:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(75,107,222,.2); }
 
   /* Notification dot */
   .notif {
@@ -457,7 +457,19 @@
 
 <!-- ══ SIDEBAR ══ -->
 <nav class="sidebar">
-  <div class="sidebar-logo"><span>💪</span> ConsultoriaPRO</div>
+  <div class="sidebar-logo" style="flex-direction:column;align-items:flex-start;gap:6px;padding-bottom:24px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <svg width="38" height="38" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="40" fill="#2D3A8C"/>
+        <text x="40" y="53" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="white">GF</text>
+      </svg>
+      <div>
+        <div style="font-size:14px;font-weight:700;color:var(--text);line-height:1.2">Mentoria Garras</div>
+        <div style="font-size:10px;color:var(--text2);letter-spacing:.5px">Pedro Garrastazu Frey</div>
+        <div style="font-size:10px;color:#4B6BDE;font-weight:600;letter-spacing:.5px">Nutricionista</div>
+      </div>
+    </div>
+  </div>
 
   <div class="nav-section">Principal</div>
   <div class="nav-item active" onclick="showView('dashboard')">
@@ -926,7 +938,7 @@ const config = {
 //  DADOS DE EXEMPLO
 // ═══════════════════════════════════════════════
 const CORES = [
-  ['#6c63ff','#1a1730'],['#00d4aa','#00261f'],['#ff6b6b','#2e0000'],
+  ['#4B6BDE','#1a1730'],['#00d4aa','#00261f'],['#ff6b6b','#2e0000'],
   ['#ffd93d','#2e2600'],['#4d9fff','#001e38'],['#fb923c','#2e1200'],
   ['#a78bfa','#1e1038'],['#f472b6','#2e0018'],['#34d399','#002e1a'],
   ['#60a5fa','#001e38'],['#facc15','#2e2600'],['#f87171','#2e0000'],
@@ -1782,10 +1794,10 @@ function initCharts(){
       datasets: [{
         label: 'Clientes Ativos',
         data: [10,11,13,14,16,18],
-        borderColor: '#6c63ff',
-        backgroundColor: 'rgba(108,99,255,.1)',
+        borderColor: '#4B6BDE',
+        backgroundColor: 'rgba(75,107,222,.1)',
         borderWidth: 2.5, fill: true, tension: .4,
-        pointBackgroundColor: '#6c63ff', pointRadius: 4
+        pointBackgroundColor: '#4B6BDE', pointRadius: 4
       },{
         label: 'Novos Leads',
         data: [8,12,15,18,20,24],
@@ -1814,7 +1826,7 @@ function initCharts(){
       labels: Object.keys(progs),
       datasets: [{
         data: Object.values(progs),
-        backgroundColor: ['#6c63ff','#00d4aa','#ffd93d','#4d9fff','#fb923c'],
+        backgroundColor: ['#4B6BDE','#00d4aa','#ffd93d','#4d9fff','#fb923c'],
         borderWidth: 0, hoverOffset: 6
       }]
     },
